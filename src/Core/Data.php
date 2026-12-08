@@ -31,6 +31,8 @@ final class Data
             $columns = fgetcsv($file, 0, ';', '"', '');
             $rows = [];
 
+            $columns[0] = preg_replace('/^\xEF\xBB\xBF/', '', $columns[0]);
+
             while (($row = fgetcsv($file, 0, ';', '"', '')) !== false) {
                 if ($row !== [null]) {
                     $rows[] = array_combine($columns, $row);
