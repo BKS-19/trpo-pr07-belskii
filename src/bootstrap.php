@@ -40,6 +40,6 @@ foreach (Data::csv($dataset . '/routes.csv') as $route) {
     $router->add($route['method'], $route['path'], [$controllers[$route['controller']], $route['action']]);
 }
 
-$router->add('GET', '/shop-logo.svg', $home->logo(...));
+$router->add('GET', '/shop-logo', $home->logo(...));
 
 return $router;

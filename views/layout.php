@@ -10,7 +10,7 @@
 <header class="site-header">
     <div class="wrap header-inner">
         <a class="brand" href="/">
-            <img src="/shop-logo.svg" alt="" width="42" height="42">
+            <img src="/shop-logo" alt="" width="42" height="42">
             <span><?= $e($site['store_name']) ?></span>
         </a>
         <nav aria-label="Основная навигация">
