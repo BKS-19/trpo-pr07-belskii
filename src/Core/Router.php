@@ -8,6 +8,10 @@ final class Router
 {
     private array $routes = [];
 
+    public function __construct(private \Closure $notFound)
+    {
+    }
+
     public function add(string $method, string $path, callable $action): void
     {
         $pattern = preg_quote($path, '~');
@@ -40,7 +44,6 @@ final class Router
             return;
         }
 
-        http_response_code(404);
-        echo 'Страница не найдена';
+        ($this->notFound)();
     }
 }
